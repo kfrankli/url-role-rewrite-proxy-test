@@ -1,0 +1,39 @@
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">
+    
+    <servlet>
+        <servlet-name>ProxyToApp1</servlet-name>
+        <servlet-class>com.example.kfrankli.IdentityInjectingProxy</servlet-class>
+        <init-param>
+            <param-name>targetUri</param-name>
+            <param-value>http://127.0.0.1:8180/jsf-url-role/index.xhtml</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProxyToApp1</servlet-name>
+        <url-pattern>/app1/*</url-pattern>
+    </servlet-mapping>
+
+    <security-role>
+        <role-name>Developer</role-name>
+    </security-role>
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Protected Proxy</web-resource-name>
+            <url-pattern>/app1/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>Developer</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>ApplicationRealm</realm-name>
+    </login-config>
+
+    <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+</welcome-file-list>
+</web-app>
